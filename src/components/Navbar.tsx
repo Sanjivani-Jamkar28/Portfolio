@@ -17,7 +17,9 @@ const Navbar = () => {
       className="sticky top-0 z-50 bg-nav text-nav-foreground"
     >
       <div className="container mx-auto flex items-center justify-between px-6 py-4">
-        <span className="font-display text-2xl font-bold italic tracking-wide">SJ</span>
+        <a href="#home" className="flex items-center">
+          <img src={logo} alt="SJ Logo" className="h-12 w-12" />
+        </a>
         <ul className="hidden gap-8 md:flex">
           {navLinks.map((link) => (
             <li key={link}>
