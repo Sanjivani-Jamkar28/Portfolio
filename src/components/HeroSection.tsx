@@ -3,30 +3,40 @@ import { Linkedin, Mail, Github } from "lucide-react";
 import profilePhoto from "@/assets/profile-photo.png";
 
 const socials = [
-  { icon: Linkedin, href: "https://www.linkedin.com/in/sanjivani-jamkar-794b0a307", label: "LinkedIn" },
+  {
+    icon: Linkedin,
+    href: "https://www.linkedin.com/in/sanjivani-jamkar-794b0a307",
+    label: "LinkedIn",
+  },
   { icon: Mail, href: "mailto:sanjivani.jamkar23@spit.ac.in", label: "Email" },
-  { icon: Github, href: "https://github.com/Sanjivani-Jamkar28", label: "GitHub" },
+  {
+    icon: Github,
+    href: "https://github.com/Sanjivani-Jamkar28",
+    label: "GitHub",
+  },
 ];
 
 const HeroSection = () => {
   return (
     <section id="home" className="min-h-[calc(100vh-64px)] bg-background">
-      <div className="container mx-auto flex flex-col-reverse items-center gap-12 px-6 py-16 md:flex-row md:py-24 lg:gap-20">
+      <div className="mx-auto grid w-full max-w-[1500px] grid-cols-1 items-center gap-y-8 px-5 py-12 sm:px-8 sm:py-14 md:grid-cols-2 md:gap-x-8 md:gap-y-0 md:px-16 lg:gap-x-10 lg:px-24 xl:px-32">
         {/* Left content */}
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="flex-1 text-center md:text-left"
+          className="order-2 w-full text-center md:order-1 md:text-left"
         >
-          <p className="font-body text-lg font-light text-muted-foreground">Hi There,</p>
-          <h1 className="mt-1 font-display text-4xl font-bold leading-tight text-foreground sm:text-5xl">
+          <p className="font-body text-[clamp(1rem,1.2vw,1.25rem)] font-light text-muted-foreground">
+            Hi There,
+          </p>
+          <h1 className="mt-1 font-display text-[clamp(2rem,5vw,3.5rem)] font-bold leading-[1.1] text-foreground">
             I'm Sanjivani Jamkar
           </h1>
-          <p className="mt-6 max-w-md font-body text-base leading-relaxed text-muted-foreground md:text-lg">
-            I'm passionate about coding and web development.
-            I love turning ideas into functional websites and
-            improving my skills by building real-world projects.
+          <p className="mx-auto mt-6 max-w-[42ch] font-body text-[clamp(0.95rem,1.3vw,1.125rem)] leading-relaxed text-muted-foreground md:mx-0">
+            I'm passionate about coding and web development. I love turning
+            ideas into functional websites and improving my skills by building
+            real-world projects.
           </p>
 
           {/* CTA buttons */}
@@ -72,9 +82,9 @@ const HeroSection = () => {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.4 }}
-          className="flex flex-1 justify-center"
+          className="order-1 flex w-full justify-center md:order-2 md:justify-end"
         >
-          <div className="relative h-64 w-64 overflow-hidden rounded-full border-4 border-primary shadow-2xl sm:h-80 sm:w-80 lg:h-96 lg:w-96">
+          <div className="relative h-[clamp(12rem,30vw,28rem)] w-[clamp(12rem,30vw,28rem)] overflow-hidden rounded-full border-2 border-primary shadow-md">
             <img
               src={profilePhoto}
               alt="Sanjivani Jamkar"
