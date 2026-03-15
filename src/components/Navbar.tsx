@@ -1,0 +1,37 @@
+import { motion } from "framer-motion";
+
+const navLinks = ["Home", "About", "Projects", "Contact"];
+
+const Navbar = () => {
+  const handleClick = (id: string) => {
+    const el = document.getElementById(id.toLowerCase());
+    el?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <motion.nav
+      initial={{ y: -80 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      className="sticky top-0 z-50 bg-nav text-nav-foreground"
+    >
+      <div className="container mx-auto flex items-center justify-between px-6 py-4">
+        <span className="font-display text-2xl font-bold italic tracking-wide">SJ</span>
+        <ul className="hidden gap-8 md:flex">
+          {navLinks.map((link) => (
+            <li key={link}>
+              <button
+                onClick={() => handleClick(link)}
+                className="font-body text-sm font-medium tracking-wider text-nav-foreground/80 transition-colors hover:text-nav-foreground"
+              >
+                {link}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </motion.nav>
+  );
+};
+
+export default Navbar;
