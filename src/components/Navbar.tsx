@@ -1,14 +1,40 @@
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import logo from "@/assets/logo.png";
 
 const navLinks = ["Home", "About", "Projects", "Contact"];
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const isActiveLink = (link: string) => {
+    if (link.toLowerCase() === "projects") {
+      return location.pathname === "/projects";
+    }
+    return location.pathname === "/" && link.toLowerCase() === "home";
+  };
 
   const handleClick = (id: string) => {
+    if (id.toLowerCase() === "projects") {
+      navigate("/projects");
+      setIsMenuOpen(false);
+      return;
+    }
+
+    if (location.pathname !== "/") {
+      navigate("/");
+      setTimeout(() => {
+        const el = document.getElementById(id.toLowerCase());
+        el?.scrollIntoView({ behavior: "smooth" });
+      }, 0);
+      setIsMenuOpen(false);
+      return;
+    }
+
     const el = document.getElementById(id.toLowerCase());
     el?.scrollIntoView({ behavior: "smooth" });
     setIsMenuOpen(false);
@@ -21,20 +47,30 @@ const Navbar = () => {
       transition={{ duration: 0.6, ease: "easeOut" }}
       className="sticky top-0 z-50 bg-nav text-nav-foreground"
     >
-      <div className="container mx-auto flex items-center justify-between px-6 py-4">
+      <div className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-4 sm:px-8 lg:px-0">
         <a
-          href="#home"
+          href={location.pathname === "/projects" ? "/" : "#home"}
           className="flex items-center"
-          onClick={() => setIsMenuOpen(false)}
+          onClick={(event) => {
+            if (location.pathname === "/projects") {
+              event.preventDefault();
+              navigate("/");
+            }
+            setIsMenuOpen(false);
+          }}
         >
-          <img src={logo} alt="SJ Logo" className="h-12 w-12" />
+          <img src={logo} alt="SJ Logo" className="h-11 w-11" />
         </a>
-        <ul className="hidden items-center gap-6 sm:flex">
+        <ul className="hidden items-center gap-8 sm:flex">
           {navLinks.map((link) => (
             <li key={link} className="flex items-center">
               <button
                 onClick={() => handleClick(link)}
-                className="font-body text-sm font-medium tracking-wider text-nav-foreground/80 transition-all hover:-translate-y-0.5 hover:text-nav-foreground"
+                className={`rounded-md border px-3 py-2 font-body text-base font-medium leading-none tracking-[0.12em] transition-colors ${
+                  isActiveLink(link)
+                    ? "border-nav-foreground bg-nav-foreground text-nav"
+                    : "border-transparent text-nav-foreground/85 hover:border-nav-foreground/25 hover:bg-nav-foreground/10 hover:text-nav-foreground"
+                }`}
               >
                 {link}
               </button>
@@ -60,7 +96,11 @@ const Navbar = () => {
               <li key={link}>
                 <button
                   onClick={() => handleClick(link)}
-                  className="block w-full py-3 text-left font-body text-sm font-medium tracking-wider text-nav-foreground/85 transition-all hover:translate-x-1 hover:text-nav-foreground"
+                  className={`block w-full rounded-md border px-3 py-3 text-left font-body text-base font-medium leading-none tracking-[0.12em] transition-colors ${
+                    isActiveLink(link)
+                      ? "border-nav-foreground bg-nav-foreground text-nav"
+                      : "border-transparent text-nav-foreground/85 hover:border-nav-foreground/25 hover:bg-nav-foreground/10 hover:text-nav-foreground"
+                  }`}
                 >
                   {link}
                 </button>
