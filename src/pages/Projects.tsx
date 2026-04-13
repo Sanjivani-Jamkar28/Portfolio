@@ -48,7 +48,7 @@ const Projects = () => {
     <div className="min-h-screen bg-[#F5EFE6]">
       <Navbar />
 
-      <main className="px-6 pb-16 pt-10 sm:px-8 lg:px-0">
+      <main className="px-6 pb-16 pt-4 sm:px-8 lg:px-0">
         <section
           className="mx-auto w-full max-w-[1120px]"
           aria-label="Projects grid"
@@ -57,11 +57,11 @@ const Projects = () => {
             Projects
           </h1>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
             {projectCards.map((card) => (
               <article
                 key={card.title}
-                className="flex aspect-[15/9] flex-col rounded-2xl border border-[#6f4d33] bg-gradient-to-b from-[#fbf7f1] to-[#eadfce] p-5 shadow-[0_8px_0_rgba(91,63,41,0.22),0_16px_20px_rgba(91,63,41,0.16)] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[0_10px_0_rgba(91,63,41,0.24),0_18px_24px_rgba(91,63,41,0.2)] md:p-6"
+                className="flex h-[320px] flex-col rounded-2xl border border-[#6f4d33] bg-gradient-to-b from-[#fbf7f1] to-[#eadfce] p-5 shadow-[0_8px_0_rgba(91,63,41,0.22),0_16px_20px_rgba(91,63,41,0.16)] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[0_10px_0_rgba(91,63,41,0.24),0_18px_24px_rgba(91,63,41,0.2)] sm:h-[340px] md:p-6"
               >
                 <div className="space-y-4">
                   <h2 className="font-body text-[clamp(1.3rem,2.1vw,1.68rem)] font-semibold leading-tight text-[#3f2b1c]">
