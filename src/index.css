@@ -48,18 +48,32 @@
   * {
     @apply border-border;
   }
+}
 
-  body {
-    @apply bg-background text-foreground;
-    font-family: var(--font-body);
+body {
+  @apply text-foreground selection:bg-primary/10;
+  font-family: var(--font-body);
+  background: #F5EFE6;
+  min-height: 100vh;
+}
+
+@layer components {
+  .project-slab {
+    position: relative;
+    border: 1px solid #3f2b1c;
+    /* Dark Brown */
+    border-radius: 32px;
+    background: transparent;
+    /* Seamless with page background */
+    box-shadow:
+      0 4px 12px rgba(63, 43, 28, 0.06);
+    /* 12px tactile shadow */
+    transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: var(--font-display);
+  .project-slab:hover {
+    transform: translateY(-8px);
+    /* Soft lift on hover */
+    box-shadow: 0 16px 32px rgba(63, 43, 28, 0.12);
   }
 }

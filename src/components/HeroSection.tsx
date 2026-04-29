@@ -45,42 +45,14 @@ const HeroSection = () => {
               </p>
             </div>
 
-            {/* CTA buttons */}
             <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
               <a
-                href="#about"
+                href="#contact"
                 className="inline-flex h-11 items-center rounded-xl border-2 border-primary bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
               >
                 About Me
               </a>
-              <a
-                href="#projects"
-                className="inline-flex h-11 items-center rounded-xl border-2 border-primary px-6 text-sm font-medium text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
-              >
-                Portfolio
-              </a>
             </div>
-
-            {/* Socials */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.8 }}
-              className="mt-10 flex justify-center gap-4 md:justify-start"
-            >
-              {socials.map(({ icon: Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-primary text-primary transition-all hover:bg-primary hover:text-primary-foreground"
-                >
-                  <Icon size={18} />
-                </a>
-              ))}
-            </motion.div>
           </div>
         </motion.div>
 

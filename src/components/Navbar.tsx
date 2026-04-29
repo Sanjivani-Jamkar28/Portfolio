@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import logo from "@/assets/logo.png";
 
-const navLinks = ["Home", "About", "Projects", "Contact"];
+const navLinks = ["Home", "Projects", "Contact"];
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -12,31 +12,46 @@ const Navbar = () => {
   const location = useLocation();
 
   const isActiveLink = (link: string) => {
-    if (link.toLowerCase() === "projects") {
-      return location.pathname === "/projects";
-    }
-    return location.pathname === "/" && link.toLowerCase() === "home";
+    const path = location.pathname;
+    const lowerLink = link.toLowerCase();
+    if (lowerLink === "projects") return path === "/projects";
+    if (lowerLink === "contact") return path === "/contact";
+    return path === "/" && lowerLink === "home";
   };
 
   const handleClick = (id: string) => {
-    if (id.toLowerCase() === "projects") {
+    const lowerId = id.toLowerCase();
+    
+    if (lowerId === "projects") {
       navigate("/projects");
+      setIsMenuOpen(false);
+      return;
+    }
+
+    if (lowerId === "contact") {
+      navigate("/contact");
       setIsMenuOpen(false);
       return;
     }
 
     if (location.pathname !== "/") {
       navigate("/");
-      setTimeout(() => {
-        const el = document.getElementById(id.toLowerCase());
-        el?.scrollIntoView({ behavior: "smooth" });
-      }, 0);
+      if (lowerId !== "home") {
+        setTimeout(() => {
+          const el = document.getElementById(lowerId);
+          el?.scrollIntoView({ behavior: "smooth" });
+        }, 100);
+      }
       setIsMenuOpen(false);
       return;
     }
 
-    const el = document.getElementById(id.toLowerCase());
-    el?.scrollIntoView({ behavior: "smooth" });
+    if (lowerId === "home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      const el = document.getElementById(lowerId);
+      el?.scrollIntoView({ behavior: "smooth" });
+    }
     setIsMenuOpen(false);
   };
 
@@ -66,11 +81,10 @@ const Navbar = () => {
             <li key={link} className="flex items-center">
               <button
                 onClick={() => handleClick(link)}
-                className={`rounded-md border px-3 py-2 font-body text-base font-medium leading-none tracking-[0.12em] transition-colors ${
-                  isActiveLink(link)
+                className={`rounded-md border px-3 py-2 font-body text-base font-medium leading-none tracking-[0.12em] transition-colors ${isActiveLink(link)
                     ? "border-nav-foreground bg-nav-foreground text-nav"
                     : "border-transparent text-nav-foreground/85 hover:border-nav-foreground/25 hover:bg-nav-foreground/10 hover:text-nav-foreground"
-                }`}
+                  }`}
               >
                 {link}
               </button>
@@ -96,11 +110,10 @@ const Navbar = () => {
               <li key={link}>
                 <button
                   onClick={() => handleClick(link)}
-                  className={`block w-full rounded-md border px-3 py-3 text-left font-body text-base font-medium leading-none tracking-[0.12em] transition-colors ${
-                    isActiveLink(link)
+                  className={`block w-full rounded-md border px-3 py-3 text-left font-body text-base font-medium leading-none tracking-[0.12em] transition-colors ${isActiveLink(link)
                       ? "border-nav-foreground bg-nav-foreground text-nav"
                       : "border-transparent text-nav-foreground/85 hover:border-nav-foreground/25 hover:bg-nav-foreground/10 hover:text-nav-foreground"
-                  }`}
+                    }`}
                 >
                   {link}
                 </button>
