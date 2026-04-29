@@ -224,66 +224,120 @@ const Projects = () => {
                 <X size={24} />
               </button>
 
-              <div className="flex flex-col bg-white lg:h-full border-b lg:border-b-0 lg:border-r border-[#3f2b1c]/10 overflow-y-auto">
-                <motion.div
-                  layoutId={`image-${selectedProject.id}`}
-                  className="relative flex items-center justify-center p-12 bg-white"
-                >
-                  <img
-                    src={selectedProject.image}
-                    alt={selectedProject.alt}
-                    className="max-h-full max-w-full object-contain shadow-2xl rounded-2xl"
-                  />
-                </motion.div>
+              {selectedProject.id === "banking-app" ? (
+                <>
+                  <div className="flex flex-col bg-white lg:h-full border-b lg:border-b-0 lg:border-r border-[#3f2b1c]/10 items-center justify-center p-8 lg:p-12 overflow-hidden">
+                    <motion.div
+                      layoutId={`image-${selectedProject.id}`}
+                      className="relative flex items-center justify-center w-full h-full"
+                    >
+                      <img
+                        src={selectedProject.image}
+                        alt={selectedProject.alt}
+                        className="max-h-[75%] max-w-[85%] object-contain shadow-2xl rounded-2xl"
+                      />
+                    </motion.div>
+                  </div>
 
-                <div className="px-12 pb-12">
-                  <h3 className="mb-6 font-display text-xl font-bold text-[#3f2b1c]">Technical Highlights</h3>
-                  <ul className="flex flex-col gap-4">
-                    {selectedProject.highlights.map((item, idx) => (
-                      <motion.li 
-                        key={item} 
-                        className="flex items-start gap-3 text-[#3f2b1c]/70"
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.4 + idx * 0.1 }}
+                  <div className="flex flex-col justify-center overflow-y-auto p-12 sm:p-16 lg:p-20 bg-[#F5EFE6]/30">
+                    <motion.div
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.2 }}
+                    >
+                      <motion.h2
+                        layoutId={`title-${selectedProject.id}`}
+                        className="mb-6 font-display text-[clamp(2rem,3.5vw,3rem)] font-bold leading-tight tracking-tight text-[#3f2b1c]"
                       >
-                        <div className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3f2b1c]" />
-                        <span className="font-body text-base font-medium leading-snug">{item}</span>
-                      </motion.li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+                        {selectedProject.title}
+                      </motion.h2>
 
-              <div className="flex flex-col justify-center overflow-y-auto p-12 sm:p-20 lg:p-24 bg-[#F5EFE6]/30">
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
-                >
-                  <motion.h2
-                    layoutId={`title-${selectedProject.id}`}
-                    className="mb-10 font-display text-[clamp(2.5rem,4vw,3.5rem)] font-bold leading-tight tracking-tight text-[#3f2b1c]"
-                  >
-                    {selectedProject.title}
-                  </motion.h2>
+                      <p className="mb-8 font-body text-base leading-relaxed text-[#3f2b1c]/80">
+                        {selectedProject.detail}
+                      </p>
 
-                  <p className="mb-4 font-body text-lg leading-relaxed text-[#3f2b1c]/80">
-                    {selectedProject.detail}
-                  </p>
+                      <div className="mb-8">
+                        <h3 className="mb-5 font-display text-xs font-bold uppercase tracking-[0.2em] text-[#3f2b1c]/50">Technical Highlights</h3>
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+                          {selectedProject.highlights.map((item, idx) => (
+                            <motion.li 
+                              key={item} 
+                              className="flex items-start gap-3 text-[#3f2b1c]/70"
+                              initial={{ opacity: 0, x: -20 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: 0.4 + idx * 0.1 }}
+                            >
+                              <div className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3f2b1c]" />
+                              <span className="font-body text-sm font-medium leading-snug">{item}</span>
+                            </motion.li>
+                          ))}
+                        </ul>
+                      </div>
 
-                  {selectedProject.id === 'banking-app' && (
-                    <div className="mt-8">
-                      <Link 
-                        to="/projects/banking" 
-                        className="tactile-element inline-flex h-14 items-center rounded-2xl bg-[#3f2b1c] px-10 text-[13px] font-bold uppercase tracking-[0.14em] text-white shadow-xl shadow-[#3f2b1c]/10 transition-colors hover:bg-black"
-                      >
-                        View Case Study
-                      </Link>
+                      <div className="mt-4">
+                        <Link 
+                          to="/projects/banking" 
+                          className="tactile-element inline-flex h-12 items-center rounded-2xl bg-[#3f2b1c] px-8 text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-xl shadow-[#3f2b1c]/10 transition-colors hover:bg-black"
+                        >
+                          View Case Study
+                        </Link>
+                      </div>
+                    </motion.div>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="flex flex-col bg-white lg:h-full border-b lg:border-b-0 lg:border-r border-[#3f2b1c]/10 overflow-y-auto">
+                    <motion.div
+                      layoutId={`image-${selectedProject.id}`}
+                      className="relative flex items-center justify-center p-12 bg-white"
+                    >
+                      <img
+                        src={selectedProject.image}
+                        alt={selectedProject.alt}
+                        className="max-h-full max-w-full object-contain shadow-2xl rounded-2xl"
+                      />
+                    </motion.div>
+
+                    <div className="px-12 pb-12">
+                      <h3 className="mb-6 font-display text-xl font-bold text-[#3f2b1c]">Technical Highlights</h3>
+                      <ul className="flex flex-col gap-4">
+                        {selectedProject.highlights.map((item, idx) => (
+                          <motion.li 
+                            key={item} 
+                            className="flex items-start gap-3 text-[#3f2b1c]/70"
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 0.4 + idx * 0.1 }}
+                          >
+                            <div className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3f2b1c]" />
+                            <span className="font-body text-base font-medium leading-snug">{item}</span>
+                          </motion.li>
+                        ))}
+                      </ul>
                     </div>
-                  )}
-                </motion.div>
-              </div>
+                  </div>
+
+                  <div className="flex flex-col justify-center overflow-y-auto p-12 sm:p-20 lg:p-24 bg-[#F5EFE6]/30">
+                    <motion.div
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.2 }}
+                    >
+                      <motion.h2
+                        layoutId={`title-${selectedProject.id}`}
+                        className="mb-10 font-display text-[clamp(2.5rem,4vw,3.5rem)] font-bold leading-tight tracking-tight text-[#3f2b1c]"
+                      >
+                        {selectedProject.title}
+                      </motion.h2>
+
+                      <p className="mb-4 font-body text-lg leading-relaxed text-[#3f2b1c]/80">
+                        {selectedProject.detail}
+                      </p>
+                    </motion.div>
+                  </div>
+                </>
+              )}
             </motion.div>
           </motion.div>
         )}
