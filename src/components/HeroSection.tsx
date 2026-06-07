@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Linkedin, Mail, Github } from "lucide-react";
 import profilePhoto from "@/assets/profile-photo.png";
+import resumeFile from "@/assets/Resume.pdf";
 
 const socials = [
   {
@@ -47,10 +48,12 @@ const HeroSection = () => {
 
             <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
               <a
-                href="#contact"
+                href={resumeFile}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex h-11 items-center rounded-xl border-2 border-primary bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
               >
-                About Me
+                Resume
               </a>
             </div>
           </div>

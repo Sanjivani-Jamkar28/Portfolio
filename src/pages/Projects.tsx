@@ -212,7 +212,7 @@ const Projects = () => {
           >
             <motion.div
               layoutId={`card-${selectedProject.id}`}
-              className="relative grid h-[90vh] w-[92%] max-w-7xl grid-cols-1 overflow-hidden rounded-[48px] bg-white shadow-[0_50px_100px_-20px_rgba(0,0,0,0.15)] lg:grid-cols-[1fr_1.1fr]"
+              className="relative grid h-[90vh] w-[92%] max-w-7xl grid-cols-1 grid-rows-2 lg:grid-rows-1 overflow-hidden rounded-[48px] bg-white shadow-[0_50px_100px_-20px_rgba(0,0,0,0.15)] lg:grid-cols-[1fr_1.1fr]"
               onClick={(event) => event.stopPropagation()}
             >
               <button
@@ -226,7 +226,7 @@ const Projects = () => {
 
               {selectedProject.id === "banking-app" ? (
                 <>
-                  <div className="flex flex-col bg-white lg:h-full border-b lg:border-b-0 lg:border-r border-[#3f2b1c]/10 items-center justify-center p-8 lg:p-12 overflow-hidden">
+                  <div className="flex flex-col bg-white min-h-0 lg:h-full border-b lg:border-b-0 lg:border-r border-[#3f2b1c]/10 items-center justify-center p-8 lg:p-12 overflow-hidden">
                     <motion.div
                       layoutId={`image-${selectedProject.id}`}
                       className="relative flex items-center justify-center w-full h-full"
@@ -239,8 +239,9 @@ const Projects = () => {
                     </motion.div>
                   </div>
 
-                  <div className="flex flex-col justify-center overflow-y-auto p-12 sm:p-16 lg:p-20 bg-[#F5EFE6]/30">
+                  <div className="flex flex-col min-h-0 overflow-y-auto p-12 sm:p-16 lg:p-20 bg-[#F5EFE6]/30">
                     <motion.div
+                      className="my-auto"
                       initial={{ opacity: 0, y: 30 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.2 }}
@@ -287,7 +288,7 @@ const Projects = () => {
                 </>
               ) : (
                 <>
-                  <div className="flex flex-col bg-white lg:h-full border-b lg:border-b-0 lg:border-r border-[#3f2b1c]/10 overflow-y-auto">
+                  <div className="flex flex-col bg-white min-h-0 lg:h-full border-b lg:border-b-0 lg:border-r border-[#3f2b1c]/10 overflow-y-auto">
                     <motion.div
                       layoutId={`image-${selectedProject.id}`}
                       className="relative flex items-center justify-center p-12 bg-white"
@@ -318,8 +319,9 @@ const Projects = () => {
                     </div>
                   </div>
 
-                  <div className="flex flex-col justify-center overflow-y-auto p-12 sm:p-20 lg:p-24 bg-[#F5EFE6]/30">
+                  <div className="flex flex-col min-h-0 overflow-y-auto p-12 sm:p-20 lg:p-24 bg-[#F5EFE6]/30">
                     <motion.div
+                      className="my-auto py-8"
                       initial={{ opacity: 0, y: 30 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.2 }}
