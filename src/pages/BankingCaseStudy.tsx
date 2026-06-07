@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import HomePage from "@/assets/HomePage.png";
+import { Figma } from "lucide-react";
 import BoardingPage from "@/assets/BoardingPage.png";
 import LoginPage4 from "@/assets/LoginPage4.png";
 import WelcomePage2 from "@/assets/WelcomePage2.png";
@@ -45,10 +46,11 @@ const BankingCaseStudy = () => {
               <p><strong>Timeline:</strong> 6 Weeks</p>
               <p><strong>Tools:</strong> Figma</p>
             </div>
-            <div className="mt-4 pt-6 border-t border-[#1A3673]/10">
+
+            <div className="mt-6 pt-6 border-t border-[#1A3673]/10">
               <h3 className="text-xl font-bold mb-3 text-[#1A3673]">The Problem</h3>
               <p className="text-base leading-relaxed text-[#1A3673]/80">
-                Indian Bank is a legacy institution serving millions. However, their digital experience felt outdated, with cluttered navigation, confusing payment flows, and high friction during onboarding. The goal was to rebuild the experience from scratch to earn the trust of modern users while maintaining the brand's heritage.
+                Indian Bank is a legacy institution serving millions. However, their digital experience felt outdated, with cluttered navigation, confusing payment flows, and high friction during onboarding. The goal was not to build a new app from scratch, but to thoughtfully modify and modernize the existing architecture to reduce user friction while respecting the brand's heritage.
               </p>
             </div>
           </div>
@@ -132,10 +134,11 @@ const BankingCaseStudy = () => {
 
       {/* Section 6: Visual Semantics (Style Guide) */}
       <section className="snap-start scroll-mt-20 min-h-screen flex items-center bg-[#F8F9FA] text-[#1A3673] py-16 px-6 sm:px-8 lg:px-12">
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12 w-full min-h-[50vh]">
-          
-          <div className="flex flex-col gap-6">
-            <h3 className="text-xl font-semibold opacity-60 uppercase tracking-widest mb-2">Color Palette</h3>
+        <div className="max-w-5xl mx-auto flex flex-col items-center gap-12 w-full">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-12 w-full min-h-[40vh]">
+            
+            <div className="flex flex-col gap-6">
+              <h3 className="text-xl font-semibold opacity-60 uppercase tracking-widest mb-2">Color Palette</h3>
             <div className="flex flex-wrap gap-6">
               <div className="flex flex-col items-center gap-2">
                 <div className="w-16 h-16 rounded-full bg-[#1A3673] border border-[#1A3673]/10 shadow-lg"></div>
@@ -179,7 +182,20 @@ const BankingCaseStudy = () => {
           </div>
 
         </div>
-      </section>
+
+        <div className="mt-8 flex justify-center">
+          <a
+            href="https://www.figma.com/design/UzIJOjzvxizKSqeOZIKAsX/Indian-Banking-App?node-id=1-968&t=YRU3SaomFdeW0xin-1"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-2xl bg-[#1A3673] text-white font-semibold text-base transition-all hover:bg-black hover:shadow-xl hover:scale-105 active:scale-95"
+          >
+            <Figma size={20} />
+            <span>Explore Figma Design File</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
     </div>
   );

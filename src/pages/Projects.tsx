@@ -136,7 +136,7 @@ const Projects = () => {
                       layoutId={`card-${project.id}`}
                       onClick={() => setSelectedProject(project)}
                       className="project-slab group relative flex flex-col overflow-hidden text-left"
-                      style={{ 
+                      style={{
                         padding: "24px 24px 32px 24px",
                         gap: "20px"
                       }}
@@ -170,7 +170,7 @@ const Projects = () => {
                   layoutId="card-banking-app"
                   onClick={() => setSelectedProject(projects[3])}
                   className="project-slab group relative flex flex-col overflow-hidden text-left lg:h-full"
-                  style={{ 
+                  style={{
                     padding: "24px 24px 32px 24px",
                     gap: "20px"
                   }}
@@ -185,7 +185,7 @@ const Projects = () => {
                       className="h-full w-full object-contain transition-transform duration-1000 group-hover:scale-105"
                     />
                   </motion.div>
-                  
+
                   <div className="flex flex-col px-1">
                     <motion.h2
                       layoutId="title-banking-app"
@@ -260,8 +260,8 @@ const Projects = () => {
                         <h3 className="mb-5 font-display text-xs font-bold uppercase tracking-[0.2em] text-[#3f2b1c]/50">Technical Highlights</h3>
                         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
                           {selectedProject.highlights.map((item, idx) => (
-                            <motion.li 
-                              key={item} 
+                            <motion.li
+                              key={item}
                               className="flex items-start gap-3 text-[#3f2b1c]/70"
                               initial={{ opacity: 0, x: -20 }}
                               animate={{ opacity: 1, x: 0 }}
@@ -275,11 +275,11 @@ const Projects = () => {
                       </div>
 
                       <div className="mt-4">
-                        <Link 
-                          to="/projects/banking" 
+                        <Link
+                          to="/projects/banking"
                           className="tactile-element inline-flex h-12 items-center rounded-2xl bg-[#3f2b1c] px-8 text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-xl shadow-[#3f2b1c]/10 transition-colors hover:bg-black"
                         >
-                          View Case Study
+                          Explore Project
                         </Link>
                       </div>
                     </motion.div>
@@ -303,8 +303,8 @@ const Projects = () => {
                       <h3 className="mb-6 font-display text-xl font-bold text-[#3f2b1c]">Technical Highlights</h3>
                       <ul className="flex flex-col gap-4">
                         {selectedProject.highlights.map((item, idx) => (
-                          <motion.li 
-                            key={item} 
+                          <motion.li
+                            key={item}
                             className="flex items-start gap-3 text-[#3f2b1c]/70"
                             initial={{ opacity: 0, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}
@@ -334,6 +334,39 @@ const Projects = () => {
                       <p className="mb-4 font-body text-lg leading-relaxed text-[#3f2b1c]/80">
                         {selectedProject.detail}
                       </p>
+
+                      {selectedProject.id === "nirmaan-ui" && (
+                        <div className="mt-8">
+                          <Link 
+                            to="/projects/nirmaan" 
+                            className="tactile-element inline-flex h-12 items-center rounded-2xl bg-[#3f2b1c] px-8 text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-xl shadow-[#3f2b1c]/10 transition-colors hover:bg-black"
+                          >
+                            Explore Project
+                          </Link>
+                        </div>
+                      )}
+
+                      {selectedProject.id === "anime-ml" && (
+                        <div className="mt-8">
+                          <Link 
+                            to="/projects/anime" 
+                            className="tactile-element inline-flex h-12 items-center rounded-2xl bg-[#3f2b1c] px-8 text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-xl shadow-[#3f2b1c]/10 transition-colors hover:bg-black"
+                          >
+                            Explore Project
+                          </Link>
+                        </div>
+                      )}
+
+                      {selectedProject.id === "mental-health-lens" && (
+                        <div className="mt-8">
+                          <Link 
+                            to="/projects/mental-health" 
+                            className="tactile-element inline-flex h-12 items-center rounded-2xl bg-[#3f2b1c] px-8 text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-xl shadow-[#3f2b1c]/10 transition-colors hover:bg-black"
+                          >
+                            Explore Project
+                          </Link>
+                        </div>
+                      )}
                     </motion.div>
                   </div>
                 </>

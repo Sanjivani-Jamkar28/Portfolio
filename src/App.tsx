@@ -6,6 +6,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
 import Projects from "./pages/Projects.tsx";
 import BankingCaseStudy from "./pages/BankingCaseStudy.tsx";
+import NirmaanUiCaseStudy from "./pages/NirmaanUiCaseStudy.tsx";
+import AnimeCaseStudy from "./pages/AnimeCaseStudy.tsx";
+import MentalHealthCaseStudy from "./pages/MentalHealthCaseStudy.tsx";
 import Contact from "./pages/Contact.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
@@ -21,6 +24,9 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/banking" element={<BankingCaseStudy />} />
+          <Route path="/projects/nirmaan" element={<NirmaanUiCaseStudy />} />
+          <Route path="/projects/anime" element={<AnimeCaseStudy />} />
+          <Route path="/projects/mental-health" element={<MentalHealthCaseStudy />} />
           <Route path="/contact" element={<Contact />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
