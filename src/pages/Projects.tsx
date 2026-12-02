@@ -7,6 +7,7 @@ import bankingApp from "@/assets/banking-app.png";
 import animeMl from "@/assets/anime-ml.png";
 import mentalHealthLens from "@/assets/mental-health-lens.png";
 import nirmaanUi from "@/assets/nirmaan-ui.png";
+import schedulyCover from "@/assets/Scheduly_Home_Page.png";
 
 type Project = {
   id: string;
@@ -18,6 +19,7 @@ type Project = {
   highlights: string[];
   tags: string[];
   layout: "horizontal" | "vertical";
+  route: string;
 };
 
 const projects: Project[] = [
@@ -37,6 +39,7 @@ const projects: Project[] = [
     ],
     tags: ["React", "TypeScript", "Tailwind"],
     layout: "horizontal",
+    route: "/projects/nirmaan",
   },
   {
     id: "mental-health-lens",
@@ -54,6 +57,7 @@ const projects: Project[] = [
     ],
     tags: ["React", "Node.js", "Python (ML)"],
     layout: "horizontal",
+    route: "/projects/mental-health",
   },
   {
     id: "anime-ml",
@@ -71,6 +75,7 @@ const projects: Project[] = [
     ],
     tags: ["React", "PyTorch", "Flask"],
     layout: "horizontal",
+    route: "/projects/anime",
   },
   {
     id: "banking-app",
@@ -87,8 +92,28 @@ const projects: Project[] = [
     ],
     tags: ["React Native", "Figma", "FinTech"],
     layout: "vertical",
+    route: "/projects/banking",
   },
-] as const;
+  {
+    id: "scheduly",
+    title: "Scheduly",
+    subtitle: "User-Centered Timetable Management System",
+    image: schedulyCover,
+    alt: "Scheduly timetable management system landing page",
+    detail:
+      "A user-centered timetable management platform built around extensive on-ground user research with students, faculty, and college coordinators. It replaces fragmented WhatsApp updates and outdated PDFs with personalized schedules, automated clash detection, real-time notifications, verified change history, and trackable faculty swap requests.",
+    highlights: [
+      "Research-Driven Problem Solving",
+      "Centralized & Personalized Timetables",
+      "Automated Clash Detection",
+      "Real-Time Verified Notifications",
+      "Trackable Faculty Swap Requests",
+    ],
+    tags: ["UI/UX Research", "Figma", "React"],
+    layout: "horizontal",
+    route: "/projects/scheduly",
+  },
+];
 
 const summaryPositions = [
   "lg:col-start-1 lg:row-start-1",
@@ -196,6 +221,38 @@ const Projects = () => {
                   </div>
                 </motion.button>
               </div>
+
+              {/* Bottom: Full-Width Bento Project */}
+              <motion.button
+                type="button"
+                layoutId={`card-${projects[4].id}`}
+                onClick={() => setSelectedProject(projects[4])}
+                className="project-slab group relative mt-12 flex w-full flex-col overflow-hidden text-left"
+                style={{
+                  padding: "24px 24px 32px 24px",
+                  gap: "20px",
+                }}
+              >
+                <motion.div
+                  layoutId={`image-${projects[4].id}`}
+                  className="relative aspect-[16/9] lg:aspect-[21/9] w-full overflow-hidden rounded-[20px] bg-white border border-white/40 shadow-[0_0_30px_rgba(255,255,255,0.6)]"
+                >
+                  <img
+                    src={projects[4].image}
+                    alt={projects[4].alt}
+                    className="h-full w-full object-contain transition-transform duration-1000 group-hover:scale-105"
+                  />
+                </motion.div>
+
+                <div className="flex flex-col px-1">
+                  <motion.h2
+                    layoutId={`title-${projects[4].id}`}
+                    className="font-display text-[clamp(1.5rem,2.2vw,2rem)] font-bold tracking-tight text-[#3f2b1c]"
+                  >
+                    {projects[4].title}
+                  </motion.h2>
+                </div>
+              </motion.button>
             </div>
           </LayoutGroup>
         </section>
@@ -337,38 +394,14 @@ const Projects = () => {
                         {selectedProject.detail}
                       </p>
 
-                      {selectedProject.id === "nirmaan-ui" && (
-                        <div className="mt-8">
-                          <Link 
-                            to="/projects/nirmaan" 
-                            className="tactile-element inline-flex h-12 items-center rounded-2xl bg-[#3f2b1c] px-8 text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-xl shadow-[#3f2b1c]/10 transition-colors hover:bg-black"
-                          >
-                            Explore Project
-                          </Link>
-                        </div>
-                      )}
-
-                      {selectedProject.id === "anime-ml" && (
-                        <div className="mt-8">
-                          <Link 
-                            to="/projects/anime" 
-                            className="tactile-element inline-flex h-12 items-center rounded-2xl bg-[#3f2b1c] px-8 text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-xl shadow-[#3f2b1c]/10 transition-colors hover:bg-black"
-                          >
-                            Explore Project
-                          </Link>
-                        </div>
-                      )}
-
-                      {selectedProject.id === "mental-health-lens" && (
-                        <div className="mt-8">
-                          <Link 
-                            to="/projects/mental-health" 
-                            className="tactile-element inline-flex h-12 items-center rounded-2xl bg-[#3f2b1c] px-8 text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-xl shadow-[#3f2b1c]/10 transition-colors hover:bg-black"
-                          >
-                            Explore Project
-                          </Link>
-                        </div>
-                      )}
+                      <div className="mt-8">
+                        <Link
+                          to={selectedProject.route}
+                          className="tactile-element inline-flex h-12 items-center rounded-2xl bg-[#3f2b1c] px-8 text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-xl shadow-[#3f2b1c]/10 transition-colors hover:bg-black"
+                        >
+                          Explore Project
+                        </Link>
+                      </div>
                     </motion.div>
                   </div>
                 </>

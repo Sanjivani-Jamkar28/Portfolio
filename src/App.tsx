@@ -9,6 +9,7 @@ import BankingCaseStudy from "./pages/BankingCaseStudy.tsx";
 import NirmaanUiCaseStudy from "./pages/NirmaanUiCaseStudy.tsx";
 import AnimeCaseStudy from "./pages/AnimeCaseStudy.tsx";
 import MentalHealthCaseStudy from "./pages/MentalHealthCaseStudy.tsx";
+import SchedulyCaseStudy from "./pages/SchedulyCaseStudy.tsx";
 import Contact from "./pages/Contact.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
@@ -27,6 +28,7 @@ const App = () => (
           <Route path="/projects/nirmaan" element={<NirmaanUiCaseStudy />} />
           <Route path="/projects/anime" element={<AnimeCaseStudy />} />
           <Route path="/projects/mental-health" element={<MentalHealthCaseStudy />} />
+          <Route path="/projects/scheduly" element={<SchedulyCaseStudy />} />
           <Route path="/contact" element={<Contact />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
